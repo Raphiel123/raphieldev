@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Raphiel | Tech Artisan & Full-Stack Developer specializing in WhatsApp Bots, Interactive 3D RAM Learning Modules, and High-Performance Web Landing Pages.">
+  <meta name="theme-color" content="#08090d">
+  <meta property="og:image" content="assets/icon-512.png">
+  <title>Raphiel | Tech Artisan & Systems Architect</title>
+  <!-- Web Icons & Favicons -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;600;700;900&family=Space+Grotesk:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Three.js & OrbitControls CDN for 3D RAM Module -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Custom Cursor Elements (Desktop Pointer Only) -->
+  <div class="custom-cursor" id="customCursor"></div>
+  <div class="custom-cursor-glow" id="customCursorGlow"></div>
+
+  <!-- Grid & Glow Background Effects -->
+  <div class="bg-grid-pattern"></div>
+  <div class="bg-radial-glow glow-cyan"></div>
+  <div class="bg-radial-glow glow-violet"></div>
+
+  <!-- Header / Navigation -->
+  <header class="main-header" id="mainHeader">
+    <div class="header-container">
+      <div class="logo">
+        <a href="#hero" class="logo-link">
+          <img src="assets/icon-192.png" alt="Raphiel.dev Icon" class="logo-avatar" width="32" height="32">
+          <span class="logo-text">RAPHIEL<span class="logo-accent">.DEV</span></span>
+        </a>
+      </div>
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <a href="#hero" class="nav-item active">Overview</a>
+        <a href="#about" class="nav-item">About Me</a>
+        <a href="#skills" class="nav-item">Skills</a>
+        <a href="#wabots" class="nav-item">WA Bot</a>
+        <a href="#ram3d" class="nav-item">3D RAM Module</a>
+        <a href="#showcase" class="nav-item">Landings &amp; Apps</a>
+        <a href="#security" class="nav-item">Security</a>
+        <a href="#contact" class="nav-item">Contact</a>
+      </nav>
+      <div class="controls">
+        <button class="control-btn" id="soundToggle" title="Toggle Sound Effects" aria-label="Toggle Sound"
+          aria-pressed="true">
+          <i data-lucide="volume-2"></i>
+        </button>
+        <a href="https://www.tiktok.com/@carte__?_r=1&_t=ZS-99fOV6JSFIj" target="_blank" rel="noopener noreferrer"
+          class="btn btn-sm btn-outline-tiktok header-tiktok-btn" title="TikTok @carte__">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+          </svg>
+          <span>TikTok</span>
+        </a>
+        <button class="control-btn mobile-menu-btn" id="mobileMenuBtn" title="Open Navigation Menu"
+          aria-label="Toggle Navigation" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="mobile-nav-header">
+      <a href="#hero" class="logo-link mobile-nav-link">
+        <img src="assets/icon-192.png" alt="Raphiel.dev Icon" class="logo-avatar" width="30" height="30">
+        <span class="logo-text">RAPHIEL<span class="logo-accent">.DEV</span></span>
+      </a>
+      <button class="control-btn" id="mobileMenuClose" aria-label="Close Navigation">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#hero" class="mobile-nav-item active" data-target="hero"><i data-lucide="compass"></i> Overview</a>
+      <a href="#about" class="mobile-nav-item" data-target="about"><i data-lucide="user"></i> About Me</a>
+      <a href="#skills" class="mobile-nav-item" data-target="skills"><i data-lucide="cpu"></i> Skills &amp; Stack</a>
+      <a href="#wabots" class="mobile-nav-item" data-target="wabots"><i data-lucide="bot"></i> WA Bot Simulator</a>
+      <a href="#ram3d" class="mobile-nav-item" data-target="ram3d"><i data-lucide="box"></i> 3D RAM Module</a>
+      <a href="#showcase" class="mobile-nav-item" data-target="showcase"><i data-lucide="layout-grid"></i> Landings
+        &amp; Apps</a>
+      <a href="#security" class="mobile-nav-item" data-target="security"><i data-lucide="shield-check"></i> Security</a>
+      <a href="#contact" class="mobile-nav-item" data-target="contact"><i data-lucide="send"></i> Contact</a>
+    </nav>
+    <div class="mobile-nav-footer">
+      <a href="https://www.tiktok.com/@carte__?_r=1&_t=ZS-99fOV6JSFIj" target="_blank" rel="noopener noreferrer"
+        class="btn btn-tiktok btn-block">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+        </svg>
+        <span>TikTok Edits @carte__</span>
+      </a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="tech-badge">
+            <span class="pulse-dot"></span>
+            <span>SYSTEMS ARCHITECT & FULL-STACK DEVELOPER</span>
+          </div>
+          <h1 class="hero-title">
+            Crafting Intelligent <span class="gradient-text-cyan">WhatsApp Bots</span> &amp; <span
+              class="gradient-text-violet">Interactive 3D Web</span>
+          </h1>
+          <p class="hero-subtitle">
+            Engineered for speed, interactivity, and security. Specializing in autonomous WhatsApp automation, real-time
+            3D WebGL hardware visualizers, high-conversion landing pages, and creative video editing (AMVs).
+          </p>
+          <div class="hero-actions">
+            <a href="#ram3d" class="btn btn-primary" id="heroRamBtn">
+              <i data-lucide="box"></i>
+              <span>Explore 3D RAM Engine</span>
+            </a>
+            <a href="#wabots" class="btn btn-secondary" id="heroWaBtn">
+              <i data-lucide="terminal"></i>
+              <span>Test Bot Simulator</span>
+            </a>
+            <a href="https://www.tiktok.com/@carte__?_r=1&_t=ZS-99fOV6JSFIj" target="_blank" class="btn btn-tiktok"
+              id="heroTiktokBtn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+              </svg>
+              <span>TikTok Edits @carte__</span>
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number">99.9%</span>
+              <span class="stat-label">Bot Uptime</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">60+ FPS</span>
+              <span class="stat-label">3D WebGL Graphics</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">&lt; 15ms</span>
+              <span class="stat-label">Elysia.js API Speed</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="tech-card-glass">
+            <div class="tech-card-header">
+              <div class="terminal-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span class="terminal-title">raphiel-core-system.ts</span>
+              <button class="copy-code-btn" data-copy-target="heroCodeBlock" title="Copy Code" aria-label="Copy Code">
+                <i data-lucide="copy"></i>
+                <span>Copy</span>
+              </button>
+            </div>
+            <div class="tech-card-body">
+              <pre class="code-block" id="heroCodeBlock"><code><span class="code-keyword">import</span> { Elysia, t } <span class="code-keyword">from</span> <span class="code-string">'elysia'</span>;
+<span class="code-keyword">import</span> { WABotEngine } <span class="code-keyword">from</span> <span class="code-string">'./bot'</span>;
+<span class="code-keyword">import</span> { Memory3DRenderer } <span class="code-keyword">from</span> <span class="code-string">'./three'</span>;
+
+<span class="code-keyword">const</span> app = <span class="code-keyword">new</span> Elysia()
+  .use(cors())
+  .post(<span class="code-string">'/api/wa/send'</span>, (<span class="code-params">{ body }</span>) =&gt; {
+    <span class="code-keyword">return</span> WABotEngine.dispatch(body);
+  }, {
+    body: t.Object({ recipient: t.String(), msg: t.String() })
+  })
+  .listen(3000);
+
+<span class="code-comment">// System Status: 100% Operational 🚀</span></code></pre>
+            </div>
+            <div class="tech-card-footer">
+              <span class="status-indicator online">System Active</span>
+              <span class="tech-tag">Bun + Elysia.js + Three.js</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="section-padding about-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">DEVELOPER &amp; CREATIVE PROFILE</span>
+          <h2 class="section-title">About Raphiel</h2>
+          <div class="decor-line"><span></span></div>
+          <p class="section-subtitle">
+            A passionate Full-Stack Developer, Systems Architect &amp; Video Editor bridging high-performance backend
+            systems,
+            interactive 3D web experiences, and creative video editing / AMVs.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-bio-card">
+            <div class="bio-header">
+              <div class="avatar-holder">
+                <img src="assets/icon-192.png" alt="Raphiel Avatar" width="56" height="56">
+              </div>
+              <div>
+                <h3>Raphiel</h3>
+                <span class="bio-subtitle">Full-Stack Artisan, WA Bot Dev &amp; AMV Editor</span>
+              </div>
+            </div>
+            <div class="bio-body">
+              <p>
+                Hello! I am Raphiel, a web artisan, beginner developer, and content editor specializing in building
+                high-speed
+                autonomous
+                WhatsApp automation platforms, real-time WebGL 3D hardware learning modules, and modern high-converting
+                landing page websites.
+              </p>
+              <p>
+                Beyond software development, I have a deep passion for video editing, particularly creating high-energy
+                Anime Music Videos (AMVs) and dynamic visual edits. I bring artistic timing, rhythm, and visual craft
+                into both my coding projects and video editing creations.
+              </p>
+              <div class="about-pillars">
+                <div class="pillar-item">
+                  <i data-lucide="zap" class="pillar-icon cyan"></i>
+                  <div>
+                    <h4>Sub-Second Speed</h4>
+                    <p>Optimized for low latency, sub-15ms API response times &amp; 60 FPS WebGL graphics.</p>
+                  </div>
+                </div>
+                <div class="pillar-item">
+                  <i data-lucide="film" class="pillar-icon gold"></i>
+                  <div>
+                    <h4>Video Editing &amp; AMV Crafting</h4>
+                    <p>Creative video editing passion focusing on AMVs, audio rhythm syncing, and aesthetic visual
+                      motion.</p>
+                  </div>
+                </div>
+                <div class="pillar-item">
+                  <i data-lucide="shield-check" class="pillar-icon violet"></i>
+                  <div>
+                    <h4>Hardened Security</h4>
+                    <p>Built-in TypeBox schema validation, anti-spam rate limiting, and CORS security.</p>
+                  </div>
+                </div>
+                <div class="pillar-item">
+                  <i data-lucide="sparkles" class="pillar-icon emerald"></i>
+                  <div>
+                    <h4>Modern Aesthetics</h4>
+                    <p>Dark-mode cyber glassmorphism design system tailored for high user engagement.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-info-card">
+            <h3 class="info-card-title"><i data-lucide="code-2"></i> Quick Developer Highlights</h3>
+            <ul class="info-list">
+              <li>
+                <span class="info-label">Specialization:</span>
+                <span class="info-val cyan">Full-Stack &amp; WA Automation</span>
+              </li>
+              <li>
+                <span class="info-label">Creative Passion:</span>
+                <span class="info-val gold">Video Editing &amp; AMV Crafting</span>
+              </li>
+              <li>
+                <span class="info-label">TikTok Profile:</span>
+                <a href="https://www.tiktok.com/@carte__?_r=1&_t=ZS-99fOV6JSFIj" target="_blank"
+                  class="info-val info-link tiktok-text">@carte__ <i data-lucide="external-link"></i></a>
+              </li>
+              <li>
+                <span class="info-label">Primary Stack:</span>
+                <span class="info-val">Node.js, Baileys, Bun, Elysia.js</span>
+              </li>
+              <li>
+                <span class="info-label">3D Web Engine:</span>
+                <span class="info-val violet">Three.js / WebGL / Canvas</span>
+              </li>
+              <li>
+                <span class="info-label">Frontend Design:</span>
+                <span class="info-val emerald">Vanilla JS, CSS3, Responsive UI</span>
+              </li>
+              <li>
+                <span class="info-label">Status:</span>
+                <span class="info-val gold">Available for Projects &amp; Collaboration</span>
+              </li>
+            </ul>
+            <div class="about-cta-box">
+              <a href="#contact" class="btn btn-primary btn-block mb-10">
+                <i data-lucide="message-square"></i>
+                <span>Let's Build Something Great</span>
+              </a>
+              <a href="https://www.tiktok.com/@carte__?_r=1&_t=ZS-99fOV6JSFIj" target="_blank"
+                class="btn btn-tiktok btn-block">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+                </svg>
+                <span>Visit TikTok (@carte__)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Matrix Section -->
+    <section id="skills" class="section-padding skills-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">TECHNICAL COMPETENCIES</span>
+          <h2 class="section-title">Skills &amp; Tech Stack</h2>
+          <div class="decor-line"><span></span></div>
+          <p class="section-subtitle">
+            Core technical proficiencies across backend development, interactive 3D WebGL graphics, WhatsApp bot
+            architecture, and cybersecurity best practices.
+          </p>
+        </div>
+
+        <div class="skills-grid-wrapper">
+          <!-- Skill Category 1 -->
+          <div class="skill-category-card">
+            <div class="category-header">
+              <i data-lucide="server" class="category-icon cyan"></i>
+              <h3>Backend &amp; WA Bot Automation</h3>
+            </div>
+            <div class="skill-items-list">
+              <div class="skill-item">
+                <div class="skill-info-row">
+                  <span class="skill-name">Node.js &amp; Baileys WA Engine</span>
+                  <span class="skill-pct">86%</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill fill-cyan" style="width: 86%;"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info-row">
+                  <span class="skill-name">Bun &amp; Elysia.js Backend</span>
+                  <span class="skill-pct">82%</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill fill-cyan" style="width: 82%;"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info-row">
+                  <span class="skill-name">REST APIs &amp; WebSockets</span>
+                  <span class="skill-pct">85%</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill fill-cyan" style="width: 85%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Category 2 -->
+          <div class="skill-category-card">
+            <div class="category-header">
+              <i data-lucide="box" class="category-icon violet"></i>
+              <h3>Frontend &amp; 3D Interactive Web</h3>
+            </div>
+            <div class="skill-items-list">
+              <div class="skill-item">
+                <div class="skill-info-row">
+                  <span class="skill-name">Three.js &amp; WebGL Graphics</span>
+                  <span class="skill-pct">78%</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill fill-violet" style="width: 78%;"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info-row">
+                  <span class="skill-name">Vanilla JS (ES6+) &amp; DOM Engine</span>
+                  <span class="skill-pct">87%</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill fill-violet" style="width: 87%;"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info-row">
+                  <span class="skill-name">HTML5 / Modern CSS Grid &amp; Glassmorphism</span>
+                  <span class="skill-pct">88%</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill fill-violet" style="width: 88%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Category 3 -->
+          <div class="skill-category-card">
+            <div class="category-header">
+              <i data-lucide="shield" class="category-icon emerald"></i>
+              <h3>Security, DB &amp; Infrastructure</h3>
+            </div>
+            <div class="skill-items-list">
+              <div class="skill-item">
+                <div class="skill-info-row">
+                  <span class="skill-name">TypeBox Validation &amp; CORS Security</span>
+                  <span class="skill-pct">84%</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill fill-emerald" style="width: 84%;"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info-row">
+                  <span class="skill-name">MongoDB &amp; PostgreSQL Databases</span>
+                  <span class="skill-pct">76%</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill fill-emerald" style="width: 76%;"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info-row">
+                  <span class="skill-name">Git Version Control &amp; PM2 Daemon</span>
+                  <span class="skill-pct">83%</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill fill-emerald" style="width: 83%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WhatsApp Bot Showcase Section -->
+    <section id="wabots" class="section-padding wabot-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">AUTONOMOUS SYSTEMS</span>
+          <h2 class="section-title">WhatsApp Bot Automation Platform</h2>
+          <div class="decor-line"><span></span></div>
+          <p class="section-subtitle">
+            Next-generation WhatsApp bot engineered with Node.js &amp; Baileys. Powerful AI integrations, automated
+            group management, media processing, and lightning-fast command execution.
+          </p>
+        </div>
+
+        <div class="wabot-grid">
+          <!-- Bot Features Grid -->
+          <div class="wabot-features">
+            <div class="feature-card">
+              <div class="feature-icon cyan">
+                <i data-lucide="bot"></i>
+              </div>
+              <div class="feature-content">
+                <h3>AI Chat &amp; Multimodal Intelligence</h3>
+                <p>Integrates Gemini 1.5 &amp; OpenAI for conversational responses, code assistance, image recognition,
+                  and automated customer support.</p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon violet">
+                <i data-lucide="shield-check"></i>
+              </div>
+              <div class="feature-content">
+                <h3>Advanced Group Shield</h3>
+                <p>Automated anti-link protection, anti-spam, auto-kick for toxic content, welcome image banners, and
+                  multi-tier admin role controls.</p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon emerald">
+                <i data-lucide="download"></i>
+              </div>
+              <div class="feature-content">
+                <h3>Media Downloader &amp; Converter</h3>
+                <p>Instant media conversion: TikTok (no watermark), Instagram Reels, YouTube MP3/MP4, Spotify audio, and
+                  animated WhatsApp sticker creator.</p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon gold">
+                <i data-lucide="cpu"></i>
+              </div>
+              <div class="feature-content">
+                <h3>Multi-Device &amp; 24/7 Cloud Architecture</h3>
+                <p>Persistent Baileys multi-device pairing, automatic reconnect loops, low memory footprint, and PM2
+                  background daemon management.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Command Simulator -->
+          <div class="wabot-simulator-container">
+            <div class="simulator-card">
+              <div class="simulator-header">
+                <div class="sim-user">
+                  <div class="avatar-bot">
+                    <i data-lucide="bot"></i>
+                  </div>
+                  <div class="sim-user-info">
+                    <h4>Kanade WA Bot Simulator</h4>
+                    <span class="sim-status">Online // Version 3.5</span>
+                  </div>
+                </div>
+                <div class="sim-header-actions">
+                  <button class="sim-clear-btn" id="simClearBtn" title="Clear Chat History" aria-label="Clear Chat">
+                    <i data-lucide="trash-2"></i>
+                  </button>
+                  <div class="sim-badge">Live Interactive</div>
+                </div>
+              </div>
+
+              <!-- Terminal Output Display -->
+              <div class="simulator-body" id="simTerminalBody">
+                <div class="msg-bubble system-msg">
+                  <i data-lucide="info"></i>
+                  <span>Type a command below (try <code>!help</code>) or tap any preset!</span>
+                </div>
+                <div class="msg-bubble bot-msg">
+                  <div class="bot-name">Kanade WA Bot</div>
+                  <div class="msg-content">Hello! 👋 I am Kanade, Raphiel's autonomous WhatsApp Bot. Type a command or
+                    select a quick action preset below!</div>
+                </div>
+              </div>
+
+              <!-- Live Command Input Bar -->
+              <form class="simulator-input-bar" id="simCmdForm">
+                <input type="text" id="simCmdInput" class="sim-input" placeholder="Type !help, !ping, !ai <question>..."
+                  autocomplete="off" aria-label="WhatsApp Bot Command Input">
+                <button type="submit" class="sim-send-btn" id="simSendBtn" aria-label="Send Command">
+                  <i data-lucide="send"></i>
+                </button>
+              </form>
+
+              <!-- Command Action Buttons -->
+              <div class="simulator-presets">
+                <button class="sim-btn" data-cmd="!help">
+                  <i data-lucide="help-circle"></i> !help
+                </button>
+                <button class="sim-btn" data-cmd="!ping">
+                  <i data-lucide="zap"></i> !ping
+                </button>
+                <button class="sim-btn" data-cmd="!ai Explain DDR5 RAM in 2 sentences">
+                  <i data-lucide="sparkles"></i> !ai Explain RAM
+                </button>
+                <button class="sim-btn" data-cmd="!group status">
+                  <i data-lucide="users"></i> !group status
+                </button>
+                <button class="sim-btn" data-cmd="!sticker sample">
+                  <i data-lucide="image"></i> !sticker
+                </button>
+                <button class="sim-btn" data-cmd="!sysinfo">
+                  <i data-lucide="cpu"></i> !sysinfo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D RAM Architecture Learning Module Section -->
+    <section id="ram3d" class="section-padding ram3d-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">INTERACTIVE HARDWARE</span>
+          <h2 class="section-title">3D RAM Architecture Learning Engine</h2>
+          <div class="decor-line"><span></span></div>
+          <p class="section-subtitle">
+            An interactive 3D WebGL visualization built with Three.js. Rotate, zoom, inspect component architecture, and
+            toggle DDR4 vs DDR5 RAM specifications in real time.
+          </p>
+        </div>
+
+        <div class="ram3d-wrapper">
+          <!-- 3D Viewport Box -->
+          <div class="ram3d-viewport-box">
+            <div class="viewport-header">
+              <div class="viewport-title">
+                <i data-lucide="box"></i>
+                <span>WebGL 3D Interactive Canvas</span>
+              </div>
+              <div class="viewport-controls">
+                <button class="view-pill active" id="btnPresetFull">Full Module</button>
+                <button class="view-pill" id="btnPresetChips">DRAM Chips</button>
+                <button class="view-pill" id="btnPresetPins">Gold Pins</button>
+              </div>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="canvas-container" id="canvasContainer">
+              <div class="canvas-loading" id="canvasLoading">
+                <div class="spinner"></div>
+                <span>Initializing 3D Three.js Engine...</span>
+              </div>
+              <!-- Instructions overlay -->
+              <div class="canvas-instructions">
+                <i data-lucide="move"></i>
+                <span>Drag to Rotate • Scroll/Pinch to Zoom • Tap/Click Component to Inspect</span>
+              </div>
+            </div>
+
+            <!-- Interactive Toolbar below Canvas -->
+            <div class="ram3d-toolbar">
+              <button class="tool-btn" id="btnToggleHeatsink" aria-pressed="true">
+                <i data-lucide="shield"></i>
+                <span>Hide Armor Heatsink</span>
+              </button>
+              <button class="tool-btn active" id="btnAutoRotate" aria-pressed="true">
+                <i data-lucide="rotate-cw"></i>
+                <span>Auto-Rotate: ON</span>
+              </button>
+              <button class="tool-btn" id="btnExplodeRam" aria-pressed="false">
+                <i data-lucide="layers"></i>
+                <span>Explode Layers</span>
+              </button>
+              <button class="tool-btn" id="btnCycleRGB">
+                <i data-lucide="sun"></i>
+                <span>Cycle RGB</span>
+              </button>
+              <button class="tool-btn" id="btnResetCamera">
+                <i data-lucide="refresh-cw"></i>
+                <span>Reset View</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Component & Specification Inspector Panel -->
+          <div class="ram3d-inspector-panel">
+            <div class="inspector-card">
+              <div class="inspector-header">
+                <div class="component-tag" id="selectedComponentTag">DDR5 MEMORY MODULE</div>
+                <h3 class="component-title" id="selectedComponentTitle">High-Speed DDR5 Desktop RAM</h3>
+              </div>
+
+              <!-- Spec Switcher (DDR4 vs DDR5) -->
+              <div class="spec-switcher">
+                <button class="spec-tab active" id="tabDDR5">DDR5 Architecture</button>
+                <button class="spec-tab" id="tabDDR4">DDR4 Architecture</button>
+              </div>
+
+              <div class="component-body">
+                <p class="component-desc" id="selectedComponentDesc">
+                  DDR5 (Double Data Rate 5) introduces dual 32-bit subchannels per DIMM, power management ICs (PMIC) on
+                  the module, and drastically higher bandwidth compared to previous generations.
+                </p>
+
+                <!-- Spec Grid -->
+                <div class="spec-grid">
+                  <div class="spec-card">
+                    <span class="spec-label">Data Transfer Rate</span>
+                    <span class="spec-val cyan" id="valDataRate">4800 - 8000 MT/s</span>
+                  </div>
+                  <div class="spec-card">
+                    <span class="spec-label">Operating Voltage</span>
+                    <span class="spec-val violet" id="valVoltage">1.1V (Efficient)</span>
+                  </div>
+                  <div class="spec-card">
+                    <span class="spec-label">Power Control</span>
+                    <span class="spec-val emerald" id="valPower">On-DIMM PMIC</span>
+                  </div>
+                  <div class="spec-card">
+                    <span class="spec-label">Channel Architecture</span>
+                    <span class="spec-val gold" id="valChannel">Dual 32-bit Subchannels</span>
+                  </div>
+                </div>
+
+                <!-- Technical Details Breakdown -->
+                <div class="tech-details-box">
+                  <h4><i data-lucide="cpu"></i> Key Structural Components:</h4>
+                  <ul class="tech-list" id="techList">
+                    <li><strong>DRAM Memory Chips:</strong> High-density silicon dies storing electrical charge in
+                      capacitor cells.</li>
+                    <li><strong>Anodized Aluminum Armor:</strong> Dissipates thermal heat during high-frequency
+                      read/write bursts.</li>
+                    <li><strong>288-Pin Gold Edge Connector:</strong> High-conductivity gold plated contact points for
+                      signal integrity.</li>
+                    <li><strong>SPD &amp; PMIC Controller:</strong> Manages voltage regulation directly on the RAM PCB
+                      board.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Web Landing Pages & Applications Showcase Section -->
+    <section id="showcase" class="section-padding showcase-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">PORTFOLIO &amp; SHOWCASE</span>
+          <h2 class="section-title">Web Landing Pages &amp; Applications</h2>
+          <div class="decor-line"><span></span></div>
+          <p class="section-subtitle">
+            A curated showcase of responsive landing pages, web tools, and automated platforms engineered with pixel
+            precision and modern web standards.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All Work</button>
+          <button class="filter-btn" data-filter="wabots">WA Bot Platforms</button>
+          <button class="filter-btn" data-filter="3dweb">3D WebGL Apps</button>
+          <button class="filter-btn" data-filter="landing">Landing Pages</button>
+        </div>
+
+        <!-- Project Grid -->
+        <div class="project-grid" id="projectGrid">
+          <!-- Project 1: WA Bot Dashboard -->
+          <div class="project-card" data-category="wabots">
+            <div class="card-inner">
+              <div class="card-image-wrap">
+                <div class="card-bg-gradient bg-cyan-dark"></div>
+                <div class="card-icon-main">
+                  <i data-lucide="bot"></i>
+                </div>
+                <span class="card-tag">WA BOT SYSTEM</span>
+              </div>
+              <div class="card-content">
+                <h3>Kanade WhatsApp Bot Control Panel</h3>
+                <p>Full-stack web dashboard for managing WhatsApp bot sessions, inspecting command metrics,
+                  auto-replies, and group policies in real time.</p>
+                <div class="tech-stack-pills">
+                  <span>Node.js</span><span>Baileys</span><span>Elysia.js</span><span>WebSockets</span>
+                </div>
+                <div class="card-footer">
+                  <button class="btn-link demo-trigger" data-title="Kanade WA Bot Control Panel"
+                    data-desc="Web management interface for single/multi-device WhatsApp bots. Features live console monitoring, session QR code scanner, group auto-moderation tools, and automated scheduled messages."
+                    data-category="WA Bot System" data-tech="Node.js, Baileys, Bun, Elysia.js, HTML5/CSS3">
+                    <span>View Details</span> <i data-lucide="arrow-up-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: 3D RAM Learning Engine -->
+          <div class="project-card" data-category="3dweb">
+            <div class="card-inner">
+              <div class="card-image-wrap">
+                <div class="card-bg-gradient bg-violet-dark"></div>
+                <div class="card-icon-main">
+                  <i data-lucide="box"></i>
+                </div>
+                <span class="card-tag">3D WEBGL APP</span>
+              </div>
+              <div class="card-content">
+                <h3>Vanguard 3D RAM Hardware Visualizer</h3>
+                <p>Interactive 3D computer memory education module allowing students and hardware enthusiasts to explore
+                  RAM architecture directly in the browser.</p>
+                <div class="tech-stack-pills">
+                  <span>Three.js</span><span>WebGL</span><span>Vanilla JS</span><span>CSS Grid</span>
+                </div>
+                <div class="card-footer">
+                  <button class="btn-link demo-trigger" data-title="Vanguard 3D RAM Hardware Visualizer"
+                    data-desc="Browser-based 3D hardware visualizer rendering photorealistic 3D RAM models with real-time lighting, interactive component inspection, and DDR4 vs DDR5 architectural comparisons."
+                    data-category="3D WebGL App" data-tech="Three.js, WebGL, HTML5 Canvas, Vanilla CSS3">
+                    <span>View Details</span> <i data-lucide="arrow-up-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: SaaS Landing Page -->
+          <div class="project-card" data-category="landing">
+            <div class="card-inner">
+              <div class="card-image-wrap">
+                <div class="card-bg-gradient bg-emerald-dark"></div>
+                <div class="card-icon-main">
+                  <i data-lucide="layout"></i>
+                </div>
+                <span class="card-tag">LANDING PAGE</span>
+              </div>
+              <div class="card-content">
+                <h3>Aura Cybernetic AI SaaS Landing Page</h3>
+                <p>Ultra-modern dark-mode landing page designed for next-gen artificial intelligence and cloud analytics
+                  platforms with sleek glassmorphism visuals.</p>
+                <div class="tech-stack-pills">
+                  <span>HTML5</span><span>CSS3</span><span>Vanilla JS</span><span>SEO Optimized</span>
+                </div>
+                <div class="card-footer">
+                  <button class="btn-link demo-trigger" data-title="Aura Cybernetic AI SaaS Landing Page"
+                    data-desc="High-conversion landing page crafted with fluid typography, responsive glassmorphic UI components, dynamic micro-animations, and 100% Lighthouse SEO scores."
+                    data-category="Landing Page" data-tech="HTML5, Vanilla CSS3, JavaScript ES6+, Lucide Icons">
+                    <span>View Details</span> <i data-lucide="arrow-up-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: E-Commerce Storefront -->
+          <div class="project-card" data-category="landing">
+            <div class="card-inner">
+              <div class="card-image-wrap">
+                <div class="card-bg-gradient bg-gold-dark"></div>
+                <div class="card-icon-main">
+                  <i data-lucide="shopping-bag"></i>
+                </div>
+                <span class="card-tag">LANDING PAGE</span>
+              </div>
+              <div class="card-content">
+                <h3>Nexus Hardware &amp; Tech E-Commerce</h3>
+                <p>Lightning-fast tech product landing page featuring interactive product previewers, spec comparison
+                  tables, and instant cart integration.</p>
+                <div class="tech-stack-pills">
+                  <span>JavaScript</span><span>Flexbox/Grid</span><span>Web APIs</span>
+                </div>
+                <div class="card-footer">
+                  <button class="btn-link demo-trigger" data-title="Nexus Hardware Tech E-Commerce"
+                    data-desc="High-performance tech landing page designed for hardware sales, featuring smooth tab transitions, instant spec comparison tools, and mobile-first design."
+                    data-category="Landing Page" data-tech="Vanilla JS, CSS Variables, Responsive Web Design">
+                    <span>View Details</span> <i data-lucide="arrow-up-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security & Elysia.js Architecture Section -->
+    <section id="security" class="section-padding security-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">SECURITY &amp; BACKEND</span>
+          <h2 class="section-title">Website Security Powered by Elysia.js</h2>
+          <div class="decor-line"><span></span></div>
+          <p class="section-subtitle">
+            Security is built into every layer. Combining Bun's ultra-fast runtime with Elysia.js schema validation,
+            rate-limiting, and hardened HTTP headers.
+          </p>
+        </div>
+
+        <div class="security-grid">
+          <div class="security-pillars">
+            <div class="sec-card">
+              <div class="sec-icon">
+                <i data-lucide="shield"></i>
+              </div>
+              <div>
+                <h4>TypeBox Schema Validation</h4>
+                <p>Compile-time and runtime payload verification. Malicious or malformed inputs are rejected before
+                  reaching business logic.</p>
+              </div>
+            </div>
+
+            <div class="sec-card">
+              <div class="sec-icon">
+                <i data-lucide="zap"></i>
+              </div>
+              <div>
+                <h4>Elysia.js Bun Engine</h4>
+                <p>Up to 21x faster than traditional Node.js/Express setups with zero-overhead routing and sub-10ms
+                  response times.</p>
+              </div>
+            </div>
+
+            <div class="sec-card">
+              <div class="sec-icon">
+                <i data-lucide="lock"></i>
+              </div>
+              <div>
+                <h4>Anti-Spam &amp; Rate Limiting</h4>
+                <p>Built-in token bucket algorithms protecting contact forms and WhatsApp bot endpoints against DDOS and
+                  HTTP flood attacks.</p>
+              </div>
+            </div>
+
+            <div class="sec-card">
+              <div class="sec-icon">
+                <i data-lucide="globe"></i>
+              </div>
+              <div>
+                <h4>CORS &amp; Helmet Headers</h4>
+                <p>Strict Cross-Origin Resource Sharing rules, Content Security Policies (CSP), HSTS, and
+                  X-Frame-Options configured by default.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code Sandbox Preview for Elysia.js -->
+          <div class="security-code-box">
+            <div class="code-box-header">
+              <div class="code-box-title">
+                <i data-lucide="terminal"></i>
+                <span>elysia-server.ts (Security Stack)</span>
+              </div>
+              <button class="copy-code-btn" data-copy-target="securityCodeBlock" title="Copy Code"
+                aria-label="Copy Code">
+                <i data-lucide="copy"></i>
+                <span>Copy</span>
+              </button>
+            </div>
+            <pre class="code-block-lg" id="securityCodeBlock"><code><span class="code-keyword">import</span> { Elysia, t } <span class="code-keyword">from</span> <span class="code-string">'elysia'</span>;
+<span class="code-keyword">import</span> { cors } <span class="code-keyword">from</span> <span class="code-string">'@elysiajs/cors'</span>;
+<span class="code-keyword">import</span> { rateLimit } <span class="code-keyword">from</span> <span class="code-string">'elysia-rate-limit'</span>;
+
+<span class="code-keyword">export const</span> securityApp = <span class="code-keyword">new</span> Elysia()
+  <span class="code-comment">// 1. Apply CORS & Security Headers</span>
+  .use(cors({ origin: <span class="code-string">'https://raphiel.dev'</span> }))
+  
+  <span class="code-comment">// 2. Intelligent Rate Limiting (5 req/min per IP)</span>
+  .use(rateLimit({ duration: 60000, max: 5 }))
+
+  <span class="code-comment">// 3. Secure Contact Form Route with Schema Validation</span>
+  .post(<span class="code-string">'/api/contact'</span>, <span class="code-keyword">async</span> ({ body }) =&gt; {
+    <span class="code-comment">// Process sanitized input securely...</span>
+    <span class="code-keyword">return</span> { success: <span class="code-boolean">true</span>, status: <span class="code-string">'Message Encrypted & Sent'</span> };
+  }, {
+    body: t.Object({
+      name: t.String({ minLength: 2, maxLength: 50 }),
+      email: t.String({ format: <span class="code-string">'email'</span> }),
+      message: t.String({ minLength: 5, maxLength: 1000 })
+    })
+  });</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Direct Ledger Section -->
+    <section id="contact" class="section-padding contact-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">COMMUNICATION</span>
+          <h2 class="section-title">Initialize Connection</h2>
+          <div class="decor-line"><span></span></div>
+          <p class="section-subtitle">
+            Have a project in mind or interested in custom WhatsApp bots or 3D web applications? Send a message below.
+          </p>
+        </div>
+
+        <div class="contact-wrapper">
+          <div class="contact-card-glass">
+            <div class="contact-security-bar">
+              <span class="badge-sec"><i data-lucide="shield-check"></i> Rate Limit: Active</span>
+              <span class="badge-sec"><i data-lucide="lock"></i> CSRF Token: Verified</span>
+              <span class="badge-sec"><i data-lucide="check-circle"></i> TypeBox Sanitized</span>
+            </div>
+
+            <form id="contactForm" class="contact-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactName">Your Name</label>
+                  <input type="text" id="contactName" required minlength="2" maxlength="50"
+                    placeholder="e.g. Alex Mercer" class="form-input">
+                </div>
+                <div class="form-group">
+                  <label for="contactEmail">Email Address</label>
+                  <input type="email" id="contactEmail" required placeholder="e.g. alex@example.com" class="form-input">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="projectType">Project Category</label>
+                <select id="projectType" class="form-input">
+                  <option value="wabot">WhatsApp Bot Automation</option>
+                  <option value="3dweb">3D WebGL / Hardware Module</option>
+                  <option value="landing">Custom Web Landing Page</option>
+                  <option value="other">General Inquiry / Security Audit</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="contactMessage">Project Details &amp; Requirements</label>
+                  <span class="char-counter" id="msgCharCount">0 / 1000</span>
+                </div>
+                <textarea id="contactMessage" required rows="5" minlength="5" maxlength="1000"
+                  placeholder="Describe your project requirements, features, or questions..."
+                  class="form-input text-area"></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-block" id="btnSubmitForm">
+                  <i data-lucide="send"></i>
+                  <span>Transmit Message</span>
+                </button>
+                <a href="https://www.tiktok.com/@carte__?_r=1&_t=ZS-99fOV6JSFIj" target="_blank"
+                  class="btn btn-tiktok btn-block">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                    fill="currentColor">
+                    <path
+                      d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+                  </svg>
+                  <span>Check AMV Edits on TikTok (@carte__)</span>
+                </a>
+              </div>
+            </form>
+            <div class="form-status-msg" id="formStatusMsg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Details Modal -->
+  <div class="modal-overlay" id="projectModal">
+    <div class="modal-card">
+      <button class="modal-close" id="modalCloseBtn">&times;</button>
+      <div class="modal-header">
+        <span class="modal-category-tag" id="modalCategory">Category</span>
+        <h3 class="modal-title" id="modalTitle">Project Title</h3>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc" id="modalDesc">Description text...</p>
+        <div class="modal-tech-box">
+          <h4>Technologies Used:</h4>
+          <p class="modal-tech-list" id="modalTech">Tech list...</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-sm" id="modalOkBtn">Close Overview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Footer -->
+  <footer class="main-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="logo-symbol">&lt;/&gt;</span> RAPHIEL.DEV
+      </div>
+      <p class="footer-tagline">Building Next-Gen WhatsApp Automation &amp; Interactive Web Experiences.</p>
+      <div class="footer-socials">
+        <a href="https://www.tiktok.com/@carte__?_r=1&_t=ZS-99fOV6JSFIj" target="_blank" aria-label="TikTok"
+          title="TikTok @carte__"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+            fill="currentColor">
+            <path
+              d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+          </svg></a>
+        <a href="mailto:denebvega40@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
+        <a href="https://www.facebook.com/share/1GHeFVjmsz/" target="_blank" aria-label="Facebook"><svg
+            xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+          </svg></a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Raphiel. All rights reserved. Built with Bun, Elysia.js &amp; Three.js.</p>
+      <p class="footer-credit"><span class="logo-symbol">&lt;/&gt;</span> Code by <strong>Raphiel</strong></p>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Floating Button -->
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top" title="Back to Top">
+    <i data-lucide="arrow-up"></i>
+  </button>
+
+  <!-- Main Application JavaScript Script -->
+  <script src="app.js"></script>
+</body>
+
+</html>
